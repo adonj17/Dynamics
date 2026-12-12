@@ -47,7 +47,7 @@ Now for the acceleration. Between two points on a link, there exists only the no
 ```math
 \vec{a}_t = \vec{\omega} \times (\vec{\omega} \times \vec{r})  
 ```
-Using the formulas for relative acceleration between points: $\vec{a_B} = \vec{a}_A + \vec{a}_{BA}$ and $\vec{a_C} = \vec{a}_B + \vec{a}_{BC}$, we get the final acceleration for point C as: 
+Using the formulas for relative acceleration between points: $`\vec{a_B} = \vec{a}_A + \vec{a}_{BA}`$ and $`\vec{a_C} = \vec{a}_B + \vec{a}_{BC}`$, we get the final acceleration for point C as: 
 ```math
 \vec{a}_C = -\omega^2_{BA} \vec{r}_{BA} + \vec{\omega}_{BA} \times (\vec{\omega}_{BA} \times \vec{r}_{BA}) + -\omega^2_{CB} \vec{r}_{CB} + \vec{\omega}_{CB} \times (\vec{\omega}_{CB} \times \vec{r}_{CB})   
 ```
@@ -57,9 +57,9 @@ My first idea was to use MATLAB's `smexportonshape` command, which is supposed t
 ### Results
 To alleviate at least some of my suffering, this dynamic analysis only considers the arm's motion. I did not simulate the arm as it was moving on the cart, sorry!
 #### Moment of Inertia
-The picture below shows the output matrix for the arm when all of its links are in the vertical position.  
+The picture below shows the output moment of inertia matrices for the arm when all of its links are in the vertical position.  
 
-**Insert Picture here**
+![Moments of Inertia Data](main/Moments of Inertia.png)
 
 The values of $P$ show that one axis, $P_x$, has a lower moment of inertia associated with it compared to the other values. This makes sense -- when all the links are vertical and aligned with the base, the shape almost resembles that of a thick-walled cylinder. Using the formulas 
 ```math
