@@ -82,3 +82,5 @@ There are some peculiarities that I can't explain.
 ## Special Thanks to...
 * The TA for trying to help me with Simscape, even if I ended up using something else.
 * My amazing teammates for helping me build this robot. It's now on display in 6 MTC near room 305.
+
+> This project had some AI help, mainly for troubleshooting, where I'd ask about problems I'm having and including screenshots of the problem. It only kind of sort-of helped though. The CAD, video, calculations, and data extraction was done by HI (Human Intelligence).
