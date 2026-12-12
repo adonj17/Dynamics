@@ -53,13 +53,13 @@ Using the formulas for relative acceleration between points: $`\vec{a_B} = \vec{
 ```
 
 ## Pain and Suffering
-My first idea was to use MATLAB's `smexportonshape` command, which is supposed to import CAD *assemblies* from a CAD software called OnShape, with mates and all, into MATLAB Simscape to be modeled and analyzed. I spent hours of my Thanksgiving Break on this to no avail. I tried the desktop app, and then the browser version of MATLAB. I tried splitting the assembly up into different subassemblies. (The original assembly was still too much for this industry-recognized software, apparently.) When I came back from break, I had spent several hours working with the TA to at least get two parts of the arm to show up in Simscape. They eventually showed up, but then making them move was a different story. A story that I could not figure out. Based on a suggestion from my classmate, I ended up remaking the assembly for the arm in SOLIDWORKS, and then extracted some dynamics out of it. 
+My first idea was to use MATLAB's `smexportonshape` command, which is supposed to import CAD *assemblies* from a CAD software called OnShape, with mates and all, into MATLAB Simscape to be modeled and analyzed. I spent hours of my Thanksgiving Break on this to no avail. I tried the desktop app, and then the browser version of MATLAB. I tried splitting the assembly up into different subassemblies. (The original assembly was still too much for this industry-recognized software, apparently.) When I came back from break, I had spent several hours working with the TA to at least get two parts of the arm to show up in Simscape. They eventually showed up, but then making them move was a different story. A story that I could not figure out. Based on a suggestion from my classmate, I ended up remaking the assembly for the arm in SOLIDWORKS, and then extracted some dynamics out of it. The CAD File from SOLIDWORKS is provided here, as well as a video of the robot's motion from Autodesk Fusion in the `.avi` file. 
 ### Results
 To alleviate at least some of my suffering, this dynamic analysis only considers the arm's motion. I did not simulate the arm as it was moving on the cart, sorry!
 #### Moment of Inertia
 The picture below shows the output moment of inertia matrices for the arm when all of its links are in the vertical position.  
 
-![Moments of Inertia Data](main/Moments of Inertia.png)
+![Moments of Inertia Data](MomentsofInertia.png)
 
 The values of $P$ show that one axis, $P_x$, has a lower moment of inertia associated with it compared to the other values. This makes sense -- when all the links are vertical and aligned with the base, the shape almost resembles that of a thick-walled cylinder. Using the formulas 
 ```math
@@ -72,9 +72,13 @@ It is clear that $I_z$ should be smaller than $I_x$. This pattern is shown in th
 #### The Dynamics 
 I extracted the magnitudes of the displacement, velocity, acceleration and their angular counterparts of the end of the arm relative to the origin (the center of the base cylinder). The image shows the graphs. (Unfortunately, I couldn't find out how to increase the font size in this industry-leading software.) 
 
-**Insert Picture here**
+![From top to bottom, left to right: Displacement, Angular Displacement, Velocity, Angular Velocity, Acceleration, Angular Acceleration](Graphs.png)
 
 There are some peculiarities that I can't explain.
 * The angular displacement was zero somehow, even if angular velocity and angular acceleration were non-zero.
 * Just by looking the graphs for velocity and angular velocity alone, one would assume that the acceleration would be constant, but the acceleration graphs would disprove that
 * Displacement goes to zero for some reason at around $t$=1.3 seconds.
+
+## Special Thanks to...
+* The TA for trying to help me with Simscape, even if I ended up using something else.
+* My amazing teammates for helping me build this robot. It's now on display in 6 MTC near room 305.
