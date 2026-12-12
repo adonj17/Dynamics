@@ -33,11 +33,11 @@ Now, we have:
 ```
 Using the same logic:
 ```math
-\vec{v}_C = \vec{v}_B + (\vec{\omega}_{CB} \times \vec{r}_{CB}}
+\vec{v}_C = \vec{v}_B + (\vec{\omega}_{CB} \times \vec{r}_{CB})
 ```
 Note that $v_B$ does not cancel out because unlike the inertial point A, it is actually moving! So the absolute velocity of C is equal to:
 ```math
-\vec{v}_C = (\vec{\omega}_{BA} \times \vec{r}_{BA}) + (\vec{\omega}_{CB} \times \vec{r}_{CB}}
+\vec{v}_C = (\vec{\omega}_{BA} \times \vec{r}_{BA}) + (\vec{\omega}_{CB} \times \vec{r}_{CB})
 ```
 
 Now for the acceleration. Between two points on a link, there exists only the normal and tangential accelerations, given by the formulas:
@@ -58,17 +58,23 @@ My first idea was to use MATLAB's `smexportonshape` command, which is supposed t
 To alleviate at least some of my suffering, this dynamic analysis only considers the arm's motion. I did not simulate the arm as it was moving on the cart, sorry!
 #### Moment of Inertia
 The picture below shows the output matrix for the arm when all of its links are in the vertical position.  
-**Insert Picture here***
+
+**Insert Picture here**
+
 The values of $P$ show that one axis, $P_x$, has a lower moment of inertia associated with it compared to the other values. This makes sense -- when all the links are vertical and aligned with the base, the shape almost resembles that of a thick-walled cylinder. Using the formulas 
 ```math
-I_z=\frac{1}{2}m(r^_2^2+r_1^2} \rightarrow^{m=831 \text{g}, r_1=36.83 \text{mm}, r_2 = 20.32 \text{mm}} I_z = 735165 \text{g}\cdot\text{mm}^2
+I_z=\frac{1}{2}m(r_2^2 + r_1^2) \rightarrow m=831 \text{g}, r_1=36.83 \text{mm}, r_2 = 20.32 \text{mm} \rightarrow I_z = 735165 \text{g}\cdot\text{mm}^2 
 ```
 ```math
-I_x = I_y = \frac{1}{12} m \left( 3((r_2^2+r_1^2) + h^2 \right) \rightarrow^{m=831 \text{g}, r_1=36.83 \text{mm}, r_2 = 20.32 \text{mm}, h = 756.57 \text{mm}} I_x = I_y = 
+I_x = I_y = \frac{1}{12} m \left( 3((r_2^2+r_1^2) + h^2 \right) \rightarrow {m=831 \text{g}, r_1=36.83 \text{mm}, r_2 = 20.32 \text{mm}, h = 756.57 \text{mm}} \rightarrow  I_x = I_y = 40006155 \text{g}\cdot\text{mm}^2 
 ```
 It is clear that $I_z$ should be smaller than $I_x$. This pattern is shown in the Solidworks Data. 
 #### The Dynamics 
-I extracted the magnitudes of the displacement, velocity, acceleration and their angular counterparts of the end of the arm relative to the origin (the center of the base cylinder). The image shows the graphs. (Unfortunately, I couldn't find out how to increase the font size in this industry-leading software.) There are some peculiarities that I can't explain.
+I extracted the magnitudes of the displacement, velocity, acceleration and their angular counterparts of the end of the arm relative to the origin (the center of the base cylinder). The image shows the graphs. (Unfortunately, I couldn't find out how to increase the font size in this industry-leading software.) 
+
+**Insert Picture here**
+
+There are some peculiarities that I can't explain.
 * The angular displacement was zero somehow, even if angular velocity and angular acceleration were non-zero.
 * Just by looking the graphs for velocity and angular velocity alone, one would assume that the acceleration would be constant, but the acceleration graphs would disprove that
 * Displacement goes to zero for some reason at around $t$=1.3 seconds.
